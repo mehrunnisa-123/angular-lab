@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html ng-app="nameApp">
+<head>
+    <title>AngularJS Full Name</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="nameCtrl">
+    <h2>Full Name Generator</h2>
+    First Name: <input type="text" ng-model="firstName"><br><br>
+    Last Name: <input type="text" ng-model="lastName"><br><br>
+    <button ng-click="displayFullName()">Display Full Name</button>
+    <h1>Full Name is: {{ fullName }}</h1>
+
+    <script>
+        var app = angular.module('nameApp', []);
+        app.controller('nameCtrl', function($scope) {
+            $scope.firstName = "Raj"; // Default value
+            $scope.lastName = "Kumar"; 
+            $scope.displayFullName = function() {
+                $scope.fullName = $scope.firstName + " " + $scope.lastName;
+            };
+        });
+    </script>
+</body>
+</html>

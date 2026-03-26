@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html ng-app="mathApp">
+<head>
+    <title>Math Operations</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="mathCtrl">
+    <h2>Factorial & Square</h2>
+    Number: <input type="number" ng-model="num">
+    <button ng-click="getFactorial()">Factorial</button>
+    <button ng-click="getSquare()">Square</button>
+    <p>Factorial: {{ factRes }}</p>
+    <p>Square: {{ sqRes }}</p>
+
+    <script>
+        angular.module('mathApp', []).controller('mathCtrl', function($scope) {
+            $scope.getSquare = function() { $scope.sqRes = $scope.num * $scope.num; };
+            $scope.getFactorial = function() {
+                let f = 1;
+                for(let i=1; i<=$scope.num; i++) f *= i;
+                $scope.factRes = f;
+            };
+        });
+    </script>
+</body>
+</html>

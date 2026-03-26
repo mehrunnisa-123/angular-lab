@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html ng-app="studentApp">
+<head>
+    <title>Student Details</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="studentCtrl">
+    <h2>Student Management</h2>
+    Name: <input type="text" ng-model="newName"><br><br>
+    CGPA: <input type="number" ng-model="newCGPA"><br><br>
+    <button ng-click="addStudent()">Add Student</button>
+    <p>Total Students: {{ students.length }}</p>
+    <ul>
+        <li ng-repeat="s in students">{{ s.name }} - CGPA: {{ s.cgpa }}</li>
+    </ul>
+
+    <script>
+        angular.module('studentApp', []).controller('studentCtrl', function($scope) {
+            $scope.students = [{name: 'Ali', cgpa: 3.8}];
+            $scope.addStudent = function() {
+                if($scope.newName && $scope.newCGPA) {
+                    $scope.students.push({name: $scope.newName, cgpa: $scope.newCGPA});
+                    $scope.newName = ""; $scope.newCGPA = "";
+                }
+            };
+        });
+    </script>
+</body>
+</html>
